@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { GALERI_LIST, GALERI_CATEGORIES } from '../data/galeri';
+
+const galeriSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Galeri Kegiatan Outbound Cakrawala Batu',
+  url: 'https://cakrawalabatu.id/galeri',
+};
+---
+
+<BaseLayout
+  title="Galeri Kegiatan — Cakrawala Batu | Dokumentasi Outbound &amp; Wisata Kota Batu"
+  description="Galeri dokumentasi 12 momen kegiatan outbound, team building, LDKS, rafting Brantas, offroad jeep, dan family gathering Cakrawala Batu di Kota Batu."
+  activeNav="galeri"
+  canonicalPath="/galeri"
+  ogImage="/images/coban-talun-path.jpg"
+  schema={galeriSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">Galeri</span>
+      </nav>
+
+      <div class="hero">
+        <img
+          class="hero-img"
+          src="/images/coban-talun-path.jpg"
+          alt="Jalur teduh hutan pinus Kota Batu untuk kegiatan outbound"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-inner">
+          <div class="row g-4 align-items-end">
+            <div class="col-lg-9">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="pill pill-green"><i class="bi bi-camera-fill" aria-hidden="true"></i> 12 Dokumentasi Asli</span>
+                <span class="pill pill-dark">Coban Rais • Selecta • Brantas • Coban Talun</span>
+              </div>
+              <h1 class="mb-3">Galeri Kegiatan Outbound Kota Batu</h1>
+              <p class="lead mb-0">
+                Dokumentasi lapangan rombongan perusahaan, sekolah LDKS, dan keluarga besar. Klik foto untuk memperbesar atau buka halaman detail foto beserta catatan lapangan &amp; paket terkait.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER + GRID GALERI -->
+  <section class="section-pad pb-4">
+    <div class="container">
+      <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter dokumentasi berdasarkan kategori">
+        {GALERI_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: idx === 0 }]}
+            data-cat={cat.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{cat.label}</span>
+            <span class="cnt">{cat.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <p id="galeriNote" class="small text-muted mb-4" aria-live="polite">Menampilkan 12 dokumentasi kegiatan.</p>
+
+      <div class="row g-4" id="galeriGrid">
+        {GALERI_LIST.map((item, idx) => (
+          <div class="col-md-6 col-lg-4 galeri-col" data-cat={item.catKey}>
+            <div class="soft-card p-0 overflow-hidden h-100 d-flex flex-column">
+              <button
+                type="button"
+                class="galeri-item-btn flex-grow-1"
+                data-idx={idx}
+                aria-label={`Perbesar foto ${item.title}`}
+              >
+                <img src={item.img} alt={`${item.title} — ${item.loc}`} width="800" height="600" loading="lazy" />
+                <span class="g-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                <figcaption>
+                  <span class="cat-chip">{item.cat}</span>
+                  <span class="g-title">{item.title}</span>
+                  <span class="g-loc">{item.loc}</span>
+                </figcaption>
+              </button>
+              <div class="px-3 py-2 d-flex justify-content-between align-items-center bg-white border-top">
+                <span class="small text-muted">{item.pax} • {item.dur}</span>
+                <a href={`/galeri/${item.id}`} class="link-terra small">
+                  Detail foto <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- JELAJAHI HALAMAN LAIN -->
+  <section class="section-pad pt-3">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Jelajahi Halaman Lain</span>
+        <h2 class="h2 mb-0">Lanjutkan Eksplorasi Program Kami</h2>
+      </div>
+      <div class="row g-4 related-grid">
+        <div class="col-md-4">
+          <a href="/paket" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-pine"><i class="bi bi-grid-fill" aria-hidden="true"></i></div>
+              <h3>Paket Outbound</h3>
+              <p>Lihat detail 4 paket populer beserta rundown, fasilitas, dan harga per pax.</p>
+              <span class="rc-link">Lihat Paket <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="/about" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-terra"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></div>
+              <h3>Profil &amp; Lokasi Mitra</h3>
+              <p>Pelajari Coban Rais, Taman Selecta, Songgoriti, dan Coban Talun lebih lengkap.</p>
+              <span class="rc-link">Lihat Lokasi <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="/blog" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-pine"><i class="bi bi-journal-text" aria-hidden="true"></i></div>
+              <h3>Blog &amp; Panduan</h3>
+              <p>Artikel persiapan peserta, perbandingan lokasi, dan tips outbound musim hujan.</p>
+              <span class="rc-link">Baca Blog <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Ingin Mengabadikan Momen Serupa untuk Tim Anda?"
+    description="Setiap paket kami sudah termasuk dokumentasi foto dan video highlight kegiatan. Konsultasikan tanggal dan jumlah peserta Anda sekarang."
+    waText="Halo Cakrawala Batu, saya tertarik mengadakan kegiatan outbound setelah melihat galeri dokumentasi."
+    waLabel="Konsultasi via WhatsApp"
+  />
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 overflow-hidden">
+        <div class="modal-body p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+            <div>
+              <span id="lbCat" class="badge-seg badge-terra mb-1 d-inline-block"></span>
+              <h2 class="h5 mb-0" id="lbTitle"></h2>
+              <small id="lbLoc" class="text-muted"></small>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup lightbox"></button>
+          </div>
+          <img id="lbImg" class="lb-img mb-3" src="/images/hero-outbound.jpg" alt="" />
+          <p id="lbDesc" class="small text-muted mb-3"></p>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex gap-2 align-items-center">
+              <button type="button" id="lbPrev" class="lb-nav" aria-label="Foto sebelumnya"><i class="bi bi-chevron-left"></i></button>
+              <button type="button" id="lbNext" class="lb-nav" aria-label="Foto berikutnya"><i class="bi bi-chevron-right"></i></button>
+              <span id="lbCounter" class="small text-muted ms-1"></span>
+            </div>
+            <a id="lbDetailLink" href="/galeri" class="btn-terra py-2 px-3">
+              <span>Lihat Halaman Detail Foto</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script slot="scripts" is:inline define:vars={{ galeriItems: GALERI_LIST }}>
+    (function () {
+      var cols = document.querySelectorAll('.galeri-col');
+      var filterBtns = document.querySelectorAll('.filter-btn[data-cat]');
+      var note = document.getElementById('galeriNote');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-cat');
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          var visible = 0;
+          cols.forEach(function (col) {
+            var match = cat === 'all' || col.getAttribute('data-cat') === cat;
+            col.classList.toggle('d-none', !match);
+            if (match) visible++;
+          });
+          if (note) note.textContent = 'Menampilkan ' + visible + ' dokumentasi kegiatan.';
+        });
+      });
+
+      var modalEl = document.getElementById('lightboxModal');
+      var currentIdx = 0;
+
+      function renderLb(idx) {
+        currentIdx = (idx + galeriItems.length) % galeriItems.length;
+        var item = galeriItems[currentIdx];
+        document.getElementById('lbCat').textContent = item.cat;
+        document.getElementById('lbTitle').textContent = item.title;
+        document.getElementById('lbLoc').textContent = item.loc + ' • ' + item.pax;
+        var img = document.getElementById('lbImg');
+        img.src = item.img;
+        img.alt = item.title + ' — ' + item.loc;
+        document.getElementById('lbDesc').textContent = item.desc;
+        document.getElementById('lbCounter').textContent = (currentIdx + 1) + ' / ' + galeriItems.length;
+        document.getElementById('lbDetailLink').href = '/galeri/' + item.id;
+      }
+
+      document.querySelectorAll('.galeri-item-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-idx') || '0', 10);
+          renderLb(idx);
+          if (window.bootstrap && modalEl) {
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          }
+        });
+      });
+
+      document.getElementById('lbPrev').addEventListener('click', function () {
+        renderLb(currentIdx - 1);
+      });
+      document.getElementById('lbNext').addEventListener('click', function () {
+        renderLb(currentIdx + 1);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!modalEl || !modalEl.classList.contains('show')) return;
+        if (e.key === 'ArrowLeft') renderLb(currentIdx - 1);
+        if (e.key === 'ArrowRight') renderLb(currentIdx + 1);
+      });
+    })();
+  </script>
+</BaseLayout>

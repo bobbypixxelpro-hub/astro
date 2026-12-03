@@ -1,0 +1,58 @@
+---
+interface Props {
+  active?: 'home' | 'about' | 'paket' | 'galeri' | 'blog';
+}
+
+const { active = 'home' } = Astro.props;
+import { buildWaUrl } from '../data/site';
+
+const waNavUrl = buildWaUrl('Halo Cakrawala Batu, saya ingin konsultasi jadwal outbound.');
+---
+
+<nav class="navbar navbar-expand-lg navbar-cakrawala" aria-label="Navigasi utama">
+  <div class="container py-1">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <span class="brand-mark" aria-hidden="true"><i class="bi bi-compass-fill"></i></span>
+      <span>
+        <span class="brand-name d-block">Cakrawala Batu</span>
+        <span class="brand-sub d-block">Outbound · Kota Batu</span>
+      </span>
+    </a>
+
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navUtama"
+      aria-controls="navUtama"
+      aria-expanded="false"
+      aria-label="Buka menu navigasi"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navUtama">
+      <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+        <li class="nav-item">
+          <a class:list={['nav-link', { active: active === 'home' }]} aria-current={active === 'home' ? 'page' : undefined} href="/">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class:list={['nav-link', { active: active === 'about' }]} aria-current={active === 'about' ? 'page' : undefined} href="/about">Tentang Kami</a>
+        </li>
+        <li class="nav-item">
+          <a class:list={['nav-link', { active: active === 'paket' }]} aria-current={active === 'paket' ? 'page' : undefined} href="/paket">Paket Outbound</a>
+        </li>
+        <li class="nav-item">
+          <a class:list={['nav-link', { active: active === 'galeri' }]} aria-current={active === 'galeri' ? 'page' : undefined} href="/galeri">Galeri</a>
+        </li>
+        <li class="nav-item">
+          <a class:list={['nav-link', { active: active === 'blog' }]} aria-current={active === 'blog' ? 'page' : undefined} href="/blog">Blog</a>
+        </li>
+      </ul>
+      <a class="btn-wa" href={waNavUrl} target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <span>Konsultasi Gratis</span>
+      </a>
+    </div>
+  </div>
+</nav>

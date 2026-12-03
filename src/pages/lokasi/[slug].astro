@@ -1,0 +1,208 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { LOKASI_LIST } from '../../data/lokasi';
+import { buildWaUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return LOKASI_LIST.map((lokasi) => ({
+    params: { slug: lokasi.slug },
+    props: { lokasi },
+  }));
+}
+
+const { lokasi } = Astro.props;
+const others = LOKASI_LIST.filter((l) => l.slug !== lokasi.slug);
+
+const lokasiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: `${lokasi.title} — Lokasi Mitra Cakrawala Batu`,
+  description: lokasi.lead,
+  image: `https://cakrawalabatu.id${lokasi.img}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kota Batu',
+    addressRegion: 'Jawa Timur',
+    addressCountry: 'ID',
+  },
+};
+---
+
+<DetailLayout
+  title={`${lokasi.title} — Profil Lokasi Mitra | Cakrawala Batu`}
+  description={lokasi.lead}
+  activeNav="about"
+  canonicalPath={`/lokasi/${lokasi.slug}`}
+  ogImage={lokasi.img}
+  waText={lokasi.waText}
+  schema={lokasiSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <a href="/about">Tentang &amp; Lokasi</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">{lokasi.title}</span>
+      </nav>
+
+      <!-- Switcher 4 lokasi mitra -->
+      <div class="switcher-bar mb-4" role="navigation" aria-label="Pilih lokasi mitra lain">
+        {LOKASI_LIST.map((l) => (
+          <a class:list={['switch-pill', { active: l.slug === lokasi.slug }]} href={`/lokasi/${l.slug}`}>
+            {l.title}
+          </a>
+        ))}
+      </div>
+
+      <div class="detail-hero">
+        <img
+          class="detail-hero-img"
+          src={lokasi.img}
+          alt={lokasi.title}
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="detail-hero-inner">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="pill pill-green"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {lokasi.tag}</span>
+            <span class="pill pill-dark">{lokasi.access}</span>
+          </div>
+          <h1 class="mb-3">{lokasi.title}</h1>
+          <p class="lead mb-0">{lokasi.lead}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8 d-flex flex-column gap-4">
+          <div class="row g-3">
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Kapasitas Ideal</div>
+                <div class="spec-val">{lokasi.cap}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Karakter Medan</div>
+                <div class="spec-val">{lokasi.terrain}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Cadangan Hujan</div>
+                <div class="spec-val">{lokasi.rain}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Akses Parkir</div>
+                <div class="spec-val">{lokasi.bus}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="soft-card p-4 p-lg-5">
+            <span class="eyebrow mb-2">Profil Lokasi Mitra</span>
+            <h2 class="h4 mb-3">Mengenal {lokasi.title}</h2>
+            <p class="lead-muted mb-0">{lokasi.desc}</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="soft-card p-4 h-100">
+                <span class="badge-seg badge-pine mb-3">Fasilitas Area</span>
+                <h2 class="h5 mb-3">Sarana yang Tersedia</h2>
+                <ul class="check-list small">
+                  {lokasi.facilities.map((fac) => (
+                    <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>{fac}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="soft-card p-4 h-100">
+                <span class="badge-seg badge-terra mb-3">Aktivitas Rekomendasi</span>
+                <h2 class="h5 mb-3">Cocok untuk Kegiatan</h2>
+                <ul class="check-list small">
+                  {lokasi.activities.map((act) => (
+                    <li><i class="bi bi-compass-fill" style="color:var(--terra);" aria-hidden="true"></i><span>{act}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="soft-card p-4 position-sticky" style="top:96px;">
+            <span class="badge-seg badge-pine mb-2">Paket yang Sesuai</span>
+            <h2 class="h5 mb-2">Adakan Acara di {lokasi.title}</h2>
+            <p class="small text-muted mb-3">{lokasi.paketDesc}</p>
+
+            <div class="d-grid gap-2 mb-3">
+              {lokasi.paketLinks.map((lnk) => (
+                <a class="btn-outline-pine justify-content-between" href={lnk.href}>
+                  <span>{lnk.label}</span>
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              ))}
+            </div>
+
+            <div class="d-grid gap-2">
+              <a class="btn-terra justify-content-center" href={buildWaUrl(lokasi.waText)} target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span>Cek Ketersediaan Tanggal</span>
+              </a>
+              <a class="btn-wa justify-content-center" href="/about">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                <span>Kembali ke Tentang Kami</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOKASI MITRA LAINNYA -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Lokasi Lainnya</span>
+        <h2 class="h3 mb-0">Jelajahi Lokasi Mitra Cakrawala Batu</h2>
+      </div>
+      <div class="row g-4">
+        {others.map((other) => (
+          <div class="col-md-4">
+            <a href={`/lokasi/${other.slug}`} class="text-decoration-none d-block h-100">
+              <article class="soft-card media-card">
+                <img src={other.img} alt={other.title} width="600" height="400" loading="lazy" />
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <span class="small fw-bold mb-1" style="color:var(--terra-dark);">{other.tag}</span>
+                  <h3 class="h5 mb-2">{other.title}</h3>
+                  <p class="small text-muted mb-3">{other.lead}</p>
+                  <span class="link-terra mt-auto small">Lihat profil lokasi <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Perlu Bantuan Survei atau Memilih Lokasi Terbaik?"
+    description="Beritahu perkiraan peserta dan apakah ada anak/lansia dalam rombongan — tim kami akan menyarankan titik paling nyaman."
+    waText={lokasi.waText}
+    waLabel="Konsultasi Lokasi via WhatsApp"
+  />
+</DetailLayout>

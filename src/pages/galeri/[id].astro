@@ -1,0 +1,175 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { GALERI_LIST } from '../../data/galeri';
+import { buildWaUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return GALERI_LIST.map((item, idx) => ({
+    params: { id: item.id },
+    props: { item, idx },
+  }));
+}
+
+const { item, idx } = Astro.props;
+const prevItem = GALERI_LIST[(idx - 1 + GALERI_LIST.length) % GALERI_LIST.length];
+const nextItem = GALERI_LIST[(idx + 1) % GALERI_LIST.length];
+const others = GALERI_LIST.filter((g) => g.id !== item.id).slice(0, 3);
+const waMsg = `Halo Cakrawala Batu, saya tertarik dengan kegiatan seperti di galeri "${item.title}" (${item.loc}).`;
+
+const photoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageObject',
+  name: item.title,
+  description: item.desc,
+  contentUrl: `https://cakrawalabatu.id${item.img}`,
+  contentLocation: item.loc,
+};
+---
+
+<DetailLayout
+  title={`${item.title} — Detail Galeri | Cakrawala Batu`}
+  description={item.desc}
+  activeNav="galeri"
+  canonicalPath={`/galeri/${item.id}`}
+  ogImage={item.img}
+  waText={waMsg}
+  schema={photoSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <nav aria-label="Breadcrumb" class="breadcrumb-cb">
+          <a href="/">Beranda</a>
+          <span class="mx-2 text-muted">/</span>
+          <a href="/galeri">Galeri</a>
+          <span class="mx-2 text-muted">/</span>
+          <span class="text-muted">{item.title}</span>
+        </nav>
+
+        <div class="d-flex gap-2">
+          <a class="switch-pill" href={`/galeri/${prevItem.id}`}>
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span>Sebelumnya</span>
+          </a>
+          <a class="switch-pill" href={`/galeri/${nextItem.id}`}>
+            <span>Berikutnya</span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+          <div class="detail-photo-frame mb-4">
+            <img src={item.img} alt={`${item.title} di ${item.loc}`} width="1200" height="800" />
+          </div>
+
+          <div class="soft-card p-4 p-lg-5">
+            <span class="badge-seg badge-terra mb-2">{item.cat}</span>
+            <h1 class="h2 mb-2">{item.title}</h1>
+            <p class="small text-muted mb-3"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>{item.loc}</p>
+            <p class="lead-muted mb-3">{item.desc}</p>
+            <div class="p-3 rounded-3 small" style="background:var(--cream); border:1px solid var(--cream-dark);">
+              <div class="fw-bold mb-1" style="color:var(--pine-dark);">
+                <i class="bi bi-journal-check me-1" aria-hidden="true"></i>Catatan Lapangan Tim Fasilitator
+              </div>
+              <p class="mb-0 text-muted">{item.notes}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="soft-card p-4 d-flex flex-column gap-3 position-sticky" style="top:96px;">
+            <h2 class="h5 mb-0">Informasi Dokumentasi</h2>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="spec-box h-100">
+                  <div class="spec-lbl">Kategori</div>
+                  <div class="spec-val">{item.cat}</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="spec-box h-100">
+                  <div class="spec-lbl">Skala Peserta</div>
+                  <div class="spec-val">{item.pax}</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="spec-box h-100">
+                  <div class="spec-lbl">Durasi Sesi</div>
+                  <div class="spec-val">{item.dur}</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="spec-box h-100">
+                  <div class="spec-lbl">Foto ke</div>
+                  <div class="spec-val">{idx + 1} / {GALERI_LIST.length}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 pt-2">
+              <a class="btn-outline-pine justify-content-between" href={item.paket}>
+                <span>Lihat Paket Terkait</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="btn-outline-pine justify-content-between" href={item.lokasi}>
+                <span>Lihat Profil Lokasi</span>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              </a>
+              <a class="btn-outline-pine justify-content-between" href={item.wahana}>
+                <span>Lihat Detail Wahana</span>
+                <i class="bi bi-compass" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <a class="btn-terra justify-content-center" href={buildWaUrl(waMsg)} target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              <span>Tanya Kegiatan Serupa</span>
+            </a>
+            <a class="btn-wa justify-content-center" href="/galeri">
+              <i class="bi bi-grid" aria-hidden="true"></i>
+              <span>Kembali ke Semua Galeri</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTO LAINNYA -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Dokumentasi Lainnya</span>
+        <h2 class="h3 mb-0">Momen Kegiatan Lain di Kota Batu</h2>
+      </div>
+      <div class="row g-4">
+        {others.map((other) => (
+          <div class="col-md-4">
+            <a href={`/galeri/${other.id}`} class="text-decoration-none d-block h-100">
+              <article class="soft-card media-card">
+                <img src={other.img} alt={other.title} width="600" height="400" loading="lazy" />
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <span class="badge-seg badge-pine mb-2 align-self-start">{other.cat}</span>
+                  <h3 class="h5 mb-1">{other.title}</h3>
+                  <p class="small text-muted mb-3">{other.loc}</p>
+                  <span class="link-terra mt-auto small">Lihat detail foto <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Ingin Mengagendakan Acara Serupa untuk Rombongan Anda?"
+    description="Konsultasikan kebutuhan peserta, lokasi pilihan, dan dokumentasi kegiatan langsung bersama tim Cakrawala Batu."
+    waText={waMsg}
+    waLabel="Konsultasi via WhatsApp"
+  />
+</DetailLayout>

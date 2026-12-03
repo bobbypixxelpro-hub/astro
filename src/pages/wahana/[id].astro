@@ -1,0 +1,207 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { WAHANA_LIST } from '../../data/wahana';
+import { buildWaUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return WAHANA_LIST.map((wahana) => ({
+    params: { id: wahana.id },
+    props: { wahana },
+  }));
+}
+
+const { wahana } = Astro.props;
+const others = WAHANA_LIST.filter((w) => w.id !== wahana.id);
+
+const wahanaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${wahana.title} — Wahana Outbound Cakrawala Batu`,
+  description: wahana.lead,
+  areaServed: 'Kota Batu, Jawa Timur',
+};
+---
+
+<DetailLayout
+  title={`${wahana.title} — Detail Wahana | Cakrawala Batu`}
+  description={wahana.lead}
+  activeNav="home"
+  canonicalPath={`/wahana/${wahana.id}`}
+  ogImage={wahana.img}
+  waText={wahana.waText}
+  schema={wahanaSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <a href="/#wahana">Aktivitas &amp; Wahana</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">{wahana.title}</span>
+      </nav>
+
+      <!-- Switcher 4 wahana -->
+      <div class="switcher-bar mb-4" role="navigation" aria-label="Pilih wahana lain">
+        {WAHANA_LIST.map((w) => (
+          <a class:list={['switch-pill', { active: w.id === wahana.id }]} href={`/wahana/${w.id}`}>
+            {w.title}
+          </a>
+        ))}
+      </div>
+
+      <div class="detail-hero">
+        <img
+          class="detail-hero-img"
+          src={wahana.img}
+          alt={wahana.title}
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="detail-hero-inner">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="pill pill-green"><i class="bi bi-compass-fill" aria-hidden="true"></i> Wahana &amp; Aktivitas</span>
+            <span class="pill pill-dark">{wahana.meta}</span>
+            <span class="context-emblem"><i class="bi bi-shield-check" aria-hidden="true"></i> Standar Keselamatan BNSP</span>
+          </div>
+          <h1 class="mb-3">{wahana.title}</h1>
+          <p class="lead mb-0">{wahana.lead}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8 d-flex flex-column gap-4">
+          <div class="row g-3">
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Lokasi</div>
+                <div class="spec-val">{wahana.lokasi}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Durasi</div>
+                <div class="spec-val">{wahana.dur}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Kuota Peserta</div>
+                <div class="spec-val">{wahana.pax}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Level / Segmen</div>
+                <div class="spec-val">{wahana.level}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="soft-card p-4 p-lg-5">
+            <span class="eyebrow mb-2">Tentang Aktivitas</span>
+            <h2 class="h4 mb-3">Pengalaman {wahana.title} di Kota Batu</h2>
+            <p class="lead-muted mb-0">{wahana.desc}</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="soft-card p-4 h-100">
+                <span class="badge-seg badge-pine mb-3">Perlengkapan &amp; Safety</span>
+                <h2 class="h5 mb-3">Standar Keamanan Lapangan</h2>
+                <ul class="check-list small">
+                  {wahana.gear.map((item) => (
+                    <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="soft-card p-4 h-100">
+                <span class="badge-seg badge-terra mb-3">Manfaat Utama</span>
+                <h2 class="h5 mb-3">Dampak untuk Peserta</h2>
+                <ul class="check-list small">
+                  {wahana.benefits.map((item) => (
+                    <li><i class="bi bi-check-circle-fill" style="color:var(--terra);" aria-hidden="true"></i><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="soft-card p-4 position-sticky" style="top:96px;">
+            <span class="badge-seg badge-terra mb-2">Kombinasi Paket</span>
+            <h2 class="h5 mb-2">Gabungkan dengan Paket Outbound</h2>
+            <p class="small text-muted mb-3">{wahana.comboNote}</p>
+
+            <div class="d-grid gap-2 mb-3">
+              {wahana.comboLinks.map((lnk) => (
+                <a class="btn-outline-pine justify-content-between" href={lnk.href}>
+                  <span>{lnk.label}</span>
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              ))}
+              <a class="btn-outline-pine justify-content-between" href={wahana.galeri}>
+                <span>Lihat Dokumentasi Foto</span>
+                <i class="bi bi-images" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="d-grid gap-2">
+              <a class="btn-terra justify-content-center" href={buildWaUrl(wahana.waText)} target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span>Tanya Wahana Ini</span>
+              </a>
+              <a class="btn-wa justify-content-center" href="/paket">
+                <i class="bi bi-grid" aria-hidden="true"></i>
+                <span>Lihat Semua Paket</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAHANA LAINNYA -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Aktivitas Lainnya</span>
+        <h2 class="h3 mb-0">Wahana Lain yang Bisa Dikombinasikan</h2>
+      </div>
+      <div class="row g-4">
+        {others.map((other) => (
+          <div class="col-md-4">
+            <a href={`/wahana/${other.id}`} class="text-decoration-none d-block h-100">
+              <article class="soft-card media-card">
+                <img src={other.img} alt={other.title} width="600" height="400" loading="lazy" />
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <span class="small fw-bold mb-1" style="color:var(--terra-dark);">{other.meta}</span>
+                  <h3 class="h5 mb-2">{other.title}</h3>
+                  <p class="small text-muted mb-3">{other.lead}</p>
+                  <span class="link-terra mt-auto small">Lihat detail wahana <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Ingin Menyusun Paket Outbound + Wahana Tambahan?"
+    description="Diskusikan jumlah peserta dan jadwal Anda bersama tim kami untuk mendapatkan paket kombinasi dengan harga terbaik."
+    waText={wahana.waText}
+    waLabel="Konsultasi via WhatsApp"
+  />
+</DetailLayout>

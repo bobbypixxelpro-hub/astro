@@ -1,0 +1,22 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/detail.css';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'home' | 'about' | 'paket' | 'galeri' | 'blog';
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  waText?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const props = Astro.props;
+---
+
+<BaseLayout {...props} useDetailCss={true}>
+  <slot />
+  <slot name="scripts" slot="scripts" />
+</BaseLayout>

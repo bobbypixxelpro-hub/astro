@@ -1,0 +1,73 @@
+---
+import { SITE, buildWaUrl } from '../data/site';
+import { PAKET_LIST } from '../data/paket';
+---
+
+<footer class="site-footer pt-5 pb-4 mt-4">
+  <div class="container">
+    <div class="row g-5 pb-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="brand-mark" aria-hidden="true"><i class="bi bi-compass-fill"></i></span>
+          <div>
+            <div class="f-brand">{SITE.name}</div>
+            <div class="f-brand-sub">{SITE.tagline}</div>
+          </div>
+        </div>
+        <p class="mb-3">
+          Provider outbound dan event organizer alam tepercaya di Kota Batu untuk perusahaan, sekolah, instansi pemerintah, dan keluarga sejak 2014.
+        </p>
+        <div class="d-flex gap-2">
+          <a class="social-btn" href="https://instagram.com/cakrawalabatu" target="_blank" rel="noopener" aria-label="Instagram Cakrawala Batu">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a class="social-btn" href="https://youtube.com/@cakrawalabatu" target="_blank" rel="noopener" aria-label="YouTube Cakrawala Batu">
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a class="social-btn" href={buildWaUrl('Halo Cakrawala Batu.')} target="_blank" rel="noopener" aria-label="WhatsApp Cakrawala Batu">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h3 class="f-title">Navigasi</h3>
+        <ul class="list-unstyled mb-0">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/about">Tentang Kami</a></li>
+          <li><a href="/paket">Paket Outbound</a></li>
+          <li><a href="/galeri">Galeri Kegiatan</a></li>
+          <li><a href="/blog">Blog &amp; Panduan</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h3 class="f-title">Paket Populer</h3>
+        <ul class="list-unstyled mb-0">
+          {PAKET_LIST.map((paket) => (
+            <li><a href={`/paket/${paket.id}`}>{paket.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <h3 class="f-title">Kontak</h3>
+        <ul class="list-unstyled mb-0">
+          <li><i class="bi bi-geo-alt me-2 text-warning" aria-hidden="true"></i>{SITE.addressShort}</li>
+          <li><a href={buildWaUrl('Halo Cakrawala Batu.')} target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2 text-warning" aria-hidden="true"></i>{SITE.phoneDisplay}</a></li>
+          <li><a href={`mailto:${SITE.email}`}><i class="bi bi-envelope me-2 text-warning" aria-hidden="true"></i>{SITE.email}</a></li>
+          <li><i class="bi bi-clock me-2 text-warning" aria-hidden="true"></i>07.00 – 17.00 WIB (Setiap Hari)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-bottom pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <span>{SITE.copyright}</span>
+      <div class="d-flex gap-3">
+        <a href="/#faq">Syarat &amp; Ketentuan</a>
+        <a href="/blog">Artikel &amp; Tips</a>
+        <a href="/#top">Kembali ke atas</a>
+      </div>
+    </div>
+  </div>
+</footer>

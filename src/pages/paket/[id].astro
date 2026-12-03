@@ -1,0 +1,276 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { PAKET_LIST } from '../../data/paket';
+import { buildWaUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return PAKET_LIST.map((paket) => ({
+    params: { id: paket.id },
+    props: { paket },
+  }));
+}
+
+const { paket } = Astro.props;
+const others = PAKET_LIST.filter((p) => p.id !== paket.id);
+
+const paketSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: paket.title,
+  description: paket.lead,
+  provider: {
+    '@type': 'LocalBusiness',
+    name: 'Cakrawala Batu',
+  },
+  areaServed: 'Kota Batu, Jawa Timur',
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'IDR',
+    price: paket.price.replace(/[^0-9]/g, ''),
+  },
+};
+---
+
+<DetailLayout
+  title={`${paket.title} — Detail Paket | Cakrawala Batu`}
+  description={paket.lead}
+  activeNav="paket"
+  canonicalPath={`/paket/${paket.id}`}
+  ogImage={paket.img}
+  waText={paket.waText}
+  schema={paketSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <a href="/paket">Paket Outbound</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">{paket.title}</span>
+      </nav>
+
+      <!-- Switcher antar paket -->
+      <div class="switcher-bar mb-4" role="navigation" aria-label="Pilih paket lain">
+        {PAKET_LIST.map((p) => (
+          <a class:list={['switch-pill', { active: p.id === paket.id }]} href={`/paket/${p.id}`}>
+            {p.title}
+          </a>
+        ))}
+      </div>
+
+      <!-- Detail Hero -->
+      <div class="detail-hero">
+        <img
+          class="detail-hero-img"
+          src={paket.img}
+          alt={paket.title}
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="detail-hero-inner">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="pill pill-green"><i class="bi bi-people-fill" aria-hidden="true"></i> {paket.segment}</span>
+            <span class="pill pill-dark">{paket.meta}</span>
+            <span class="context-emblem"><i class="bi bi-shield-check" aria-hidden="true"></i> Fasilitator BNSP &amp; Medis Siaga</span>
+          </div>
+          <h1 class="mb-3">{paket.title}</h1>
+          <p class="lead mb-0">{paket.lead}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISI DETAIL PAKET -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <!-- Kolom kiri: rincian -->
+        <div class="col-lg-8 d-flex flex-column gap-4">
+          <!-- Spesifikasi singkat -->
+          <div class="row g-3">
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Minimal Peserta</div>
+                <div class="spec-val">{paket.minPax}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Durasi</div>
+                <div class="spec-val">{paket.durasi}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Lokasi Pilihan</div>
+                <div class="spec-val">{paket.lokasi}</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="spec-box h-100">
+                <div class="spec-lbl">Estimasi Biaya</div>
+                <div class="spec-val">{paket.price} / pax</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gambaran program -->
+          <div class="soft-card p-4 p-lg-5">
+            <span class="eyebrow mb-2">Gambaran Program</span>
+            <h2 class="h4 mb-3">Mengenai {paket.title}</h2>
+            <p class="lead-muted mb-0">{paket.desc}</p>
+          </div>
+
+          <!-- Fasilitas termasuk & add-on -->
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="soft-card p-4 h-100">
+                <span class="badge-seg badge-pine mb-3">Sudah Termasuk</span>
+                <h2 class="h5 mb-3">Fasilitas Paket</h2>
+                <ul class="check-list small">
+                  {paket.included.map((item) => (
+                    <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="soft-card p-4 h-100">
+                <span class="badge-seg badge-terra mb-3">Opsi Tambahan</span>
+                <h2 class="h5 mb-3">Layanan Add-On Fleksibel</h2>
+                <ul class="check-list small">
+                  {paket.addons.map((item) => (
+                    <li><i class="bi bi-plus-circle-fill" style="color:var(--terra);" aria-hidden="true"></i><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contoh Rundown -->
+          <div class="soft-card p-4 p-lg-5">
+            <span class="eyebrow mb-2">Alur Kegiatan</span>
+            <h2 class="h4 mb-3">Contoh Susunan Acara (Rundown)</h2>
+            <div>
+              {paket.rundown.map((row) => (
+                <div class="rundown-item">
+                  <span class="rundown-time flex-shrink-0">{row.jam}</span>
+                  <div>
+                    <div class="fw-bold" style="color:var(--pine-dark);">{row.sesi}</div>
+                    <p class="small text-muted mb-0">{row.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Rekomendasi lokasi & blog terkait -->
+          <div class="soft-card p-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+              <div>
+                <h2 class="h6 mb-1">Lokasi &amp; Referensi Terkait</h2>
+                <p class="small text-muted mb-0">Cek profil lokasi mitra dan panduan terkait program ini.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                {paket.lokasiLinks.map((lnk) => (
+                  <a class="btn-outline-pine py-2 px-3 small" href={lnk.href}>
+                    <span>{lnk.label}</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom kanan: sidebar pemesanan -->
+        <div class="col-lg-4">
+          <div class="soft-card p-4 position-sticky" style="top:96px;">
+            <span class:list={['badge-seg mb-2', paket.badgeTone === 'terra' ? 'badge-terra' : 'badge-pine']}>
+              {paket.segment}
+            </span>
+            <h2 class="h5 mb-2">{paket.title}</h2>
+            <div class="small text-muted">Harga mulai dari</div>
+            <div class="price-big mb-3">
+              {paket.price} <span class="fs-6 fw-normal text-muted">/ pax</span>
+            </div>
+
+            <div class="p-3 rounded-3 mb-3 small" style="background:var(--cream);">
+              <div class="d-flex justify-content-between py-1">
+                <span class="text-muted">Minimal Kuota</span>
+                <span class="fw-bold">{paket.minPax}</span>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <span class="text-muted">Durasi Acara</span>
+                <span class="fw-bold text-end">{paket.durasi}</span>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <span class="text-muted">Garansi Cuaca</span>
+                <span class="fw-bold">Pendopo Cadangan</span>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+              <a class="btn-terra justify-content-center" href={buildWaUrl(paket.waText)} target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span>Konsultasi &amp; Minta Proposal PDF</span>
+              </a>
+              <a class="btn-outline-pine justify-content-center" href="/paket">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                <span>Semua Daftar Paket</span>
+              </a>
+            </div>
+
+            <hr class="my-3" />
+            <div class="small text-muted">
+              <div class="fw-bold mb-1" style="color:var(--pine-dark);">Alur Pemesanan Singkat</div>
+              Proposal resmi dikirim maks. 1×24 jam via WhatsApp. Kunci tanggal cukup DP 30%, pelunasan H-3 atau di lokasi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKET LAINNYA -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Pilihan Lainnya</span>
+        <h2 class="h3 mb-0">Bandingkan Paket Outbound Lain</h2>
+      </div>
+      <div class="row g-4">
+        {others.map((other) => (
+          <div class="col-md-4">
+            <a href={`/paket/${other.id}`} class="text-decoration-none d-block h-100">
+              <article class="soft-card media-card">
+                <img src={other.img} alt={other.title} width="600" height="400" loading="lazy" />
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class:list={['badge-seg', other.badgeTone === 'terra' ? 'badge-terra' : 'badge-pine']}>
+                      {other.segment}
+                    </span>
+                    <span class="small fw-bold" style="color:var(--terra-dark);">{other.price}/pax</span>
+                  </div>
+                  <h3 class="h5 mb-2">{other.title}</h3>
+                  <p class="small text-muted mb-3">{other.lead}</p>
+                  <span class="link-terra mt-auto small">Lihat detail paket <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Butuh Penyesuaian Rundown atau Budget?"
+    description="Diskusikan target acara dan jumlah rombongan Anda bersama tim Cakrawala Batu. Proposal resmi siap dikirim hari ini."
+    waText={paket.waText}
+    waLabel="Tanya Paket Ini via WhatsApp"
+  />
+</DetailLayout>

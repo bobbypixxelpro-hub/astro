@@ -1,0 +1,25 @@
+---
+interface Props {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  img?: string;
+  imgAlt?: string;
+  badgeVariant?: 'pine' | 'terra';
+}
+
+const { badge, title, subtitle, img, imgAlt = title, badgeVariant = 'terra' } = Astro.props;
+---
+
+<div class="detail-hero mb-4">
+  {img && <img class="detail-hero-img" src={img} alt={imgAlt} width="1200" height="440" />}
+  <div class="detail-hero-inner">
+    {badge && (
+      <span class:list={['badge-seg mb-2 d-inline-block', badgeVariant === 'terra' ? 'badge-terra' : 'badge-pine']}>
+        {badge}
+      </span>
+    )}
+    <h1 class="display-5 mb-2">{title}</h1>
+    {subtitle && <p class="lead mb-0">{subtitle}</p>}
+  </div>
+</div>

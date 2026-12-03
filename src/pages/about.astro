@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { SITE, buildWaUrl } from '../data/site';
+import { LOKASI_LIST } from '../data/lokasi';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Tentang Cakrawala Batu',
+  url: 'https://cakrawalabatu.id/about',
+  mainEntity: {
+    '@type': 'Organization',
+    name: SITE.name,
+    foundingDate: '2014',
+    telephone: '+6281234567890',
+    email: SITE.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Jl. Raya Selecta No. 48, Tulungrejo, Kec. Bumiaji',
+      addressLocality: 'Kota Batu',
+      addressRegion: 'Jawa Timur',
+      postalCode: '65336',
+      addressCountry: 'ID',
+    },
+  },
+};
+---
+
+<BaseLayout
+  title="Tentang Kami — Cakrawala Batu | Provider Outbound Kota Batu Sejak 2014"
+  description="Mengenal Cakrawala Batu: provider outbound, team building, LDKS sekolah, dan family gathering terpercaya di Kota Batu dengan fasilitator BNSP dan 4 lokasi mitra."
+  activeNav="about"
+  canonicalPath="/about"
+  ogImage="/images/about-hero.webp"
+  schema={aboutSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">Tentang Kami</span>
+      </nav>
+
+      <div class="hero">
+        <img
+          class="hero-img"
+          src="/images/about-hero.webp"
+          alt="Rombongan peserta outbound berfoto bersama di alam terbuka Kota Batu"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-inner">
+          <div class="row g-4 align-items-end">
+            <div class="col-lg-9">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="pill pill-green"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Kota Wisata Batu, Jawa Timur</span>
+                <span class="pill pill-dark">Tentang Kami</span>
+              </div>
+              <h1 class="mb-3">Tentang Cakrawala Batu</h1>
+              <p class="lead mb-0">
+                Kami adalah penyedia outbound &amp; team building lokal Kota Batu. Selama lebih dari 12 tahun kami membantu perusahaan, sekolah, dan keluarga membangun kekompakan di sejuknya hutan pinus — dengan fasilitator bersertifikat BNSP dan standar keselamatan yang tidak pernah kami tawar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-lg-3">
+          <div class="soft-card stat-card">
+            <div class="stat-num"><span data-count="12">12</span><span class="stat-suffix">+</span></div>
+            <div class="fw-bold mt-2">Tahun Pengalaman</div>
+            <div class="small text-muted">Melayani outbound di Kota Batu</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="soft-card stat-card">
+            <div class="stat-num"><span data-count="340">340</span><span class="stat-suffix">+</span></div>
+            <div class="fw-bold mt-2">Event Terselenggara</div>
+            <div class="small text-muted">Perusahaan, sekolah &amp; komunitas</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="soft-card stat-card">
+            <div class="stat-num"><span data-count="25">25</span><span class="stat-suffix">rb+</span></div>
+            <div class="fw-bold mt-2">Peserta Terlayani</div>
+            <div class="small text-muted">Dari seluruh Jawa Timur</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="soft-card stat-card">
+            <div class="stat-num">4.9<span class="stat-suffix">/5</span></div>
+            <div class="fw-bold mt-2">Rating Kepuasan</div>
+            <div class="small text-muted">Dari ulasan rombongan peserta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERITA KAMI -->
+  <section class="section-pad pt-2">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <img
+            class="about-img"
+            src="/images/team-building.jpg"
+            alt="Suasana kegiatan team building peserta bersama fasilitator Cakrawala Batu"
+            width="1000"
+            height="750"
+            loading="lazy"
+          />
+        </div>
+        <div class="col-lg-6">
+          <span class="eyebrow mb-3">Cerita Kami</span>
+          <h2 class="h1 mb-3">Berawal dari Hutan Pinus, Tumbuh Bersama Rombongan Anda</h2>
+          <p class="lead-muted mb-3">
+            Cakrawala Batu lahir dari kecintaan pada alam Kota Batu — kota pegunungan berhawa sejuk di Jawa Timur yang dikelilingi hutan pinus, air terjun, dan kebun apel. Kami melihat sendiri bagaimana satu hari berkegiatan di alam terbuka bisa mengubah cara sebuah tim berkomunikasi: lebih terbuka, lebih percaya, dan lebih kompak.
+          </p>
+          <p class="lead-muted mb-3">
+            Dari kegiatan kecil untuk komunitas lokal, kami berkembang menjadi mitra outbound bagi instansi BUMN, perusahaan swasta, sekolah, dan keluarga di seluruh Jawa Timur. Prinsip kami tidak berubah sejak hari pertama: rundown rapi, keselamatan nomor satu, dan setiap peserta pulang membawa cerita.
+          </p>
+          <p class="lead-muted mb-4">
+            Karena berbasis langsung di Kota Batu, tim kami mengenal karakter setiap lokasi mitra — medan, cuaca, hingga jalur evakuasi — sehingga agenda Anda berjalan lancar dalam kondisi apa pun, termasuk saat gerimis turun.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="badge-seg badge-pine"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Berbasis di Kota Batu</span>
+            <span class="badge-seg badge-terra"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Asuransi &amp; Tim Medis Siaga</span>
+            <span class="badge-seg badge-pine"><i class="bi bi-award me-1" aria-hidden="true"></i>Fasilitator BNSP</span>
+          </div>
+
+          <div class="soft-card quote-card">
+            <i class="bi bi-quote quote-icon" aria-hidden="true"></i>
+            <div>
+              <p class="mb-2 fw-semibold">
+                “Rundown-nya rapi dari awal sampai akhir. Tim kami yang berjumlah 85 orang sangat menikmati kombinasi team building pagi dan rafting siang hari.”
+              </p>
+              <div class="small text-muted">Rina Kusuma — HR Manager, PT Mitra Logistik Surabaya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Kenapa Memilih Kami</span>
+        <h2 class="h1 mb-2">Keunggulan Cakrawala Batu</h2>
+        <p class="lead-muted mb-0">Alasan rombongan dari berbagai kota kembali mempercayakan kegiatannya kepada kami, tahun demi tahun.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="soft-card keunggulan-card">
+            <div class="icon icon-pine"><i class="bi bi-award-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 mb-2">Fasilitator Bersertifikat BNSP</h3>
+            <p class="small text-muted mb-0">Setiap kegiatan dipandu trainer bersertifikat BNSP yang berpengalaman menangani peserta anak-anak hingga eksekutif perusahaan.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="soft-card keunggulan-card">
+            <div class="icon icon-terra"><i class="bi bi-shield-fill-check" aria-hidden="true"></i></div>
+            <h3 class="h5 mb-2">Keselamatan Berlapis</h3>
+            <p class="small text-muted mb-0">Peralatan terstandar yang dicek sebelum acara, briefing keselamatan, asuransi kegiatan, dan tim medis yang selalu siaga di lokasi.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="soft-card keunggulan-card">
+            <div class="icon icon-pine"><i class="bi bi-umbrella-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 mb-2">Garansi Cuaca</h3>
+            <p class="small text-muted mb-0">Seluruh lokasi mitra memiliki pendopo atau aula semi-indoor cadangan, plus ponco hujan — agenda tetap berjalan saat cuaca berubah.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="soft-card keunggulan-card">
+            <div class="icon icon-terra"><i class="bi bi-box-seam-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 mb-2">Paket All-In Tanpa Ribet</h3>
+            <p class="small text-muted mb-0">Fasilitator, perlengkapan permainan, sound system, konsumsi, tiket lokasi, dan perizinan sudah kami urus tuntas dalam satu paket.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="soft-card keunggulan-card">
+            <div class="icon icon-pine"><i class="bi bi-sliders" aria-hidden="true"></i></div>
+            <h3 class="h5 mb-2">Program Bisa Disesuaikan</h3>
+            <p class="small text-muted mb-0">Tema, durasi, dan tingkat tantangan dirancang mengikuti tujuan Anda — team building, LDKS, gathering keluarga, hingga outing tahunan.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="soft-card keunggulan-card">
+            <div class="icon icon-terra"><i class="bi bi-camera-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 mb-2">Dokumentasi Lengkap</h3>
+            <p class="small text-muted mb-0">Setiap event terdokumentasi dalam foto dan video yang kami serahkan setelah acara, lengkap dengan spanduk kegiatan rombongan Anda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 LOKASI MITRA -->
+  <section id="lokasi" class="section-pad pt-0">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <span class="eyebrow mb-2">Lokasi Mitra</span>
+          <h2 class="h1 mb-2">4 Lokasi Terbaik di Kota Batu</h2>
+          <p class="lead-muted mb-0">Klik masing-masing lokasi untuk melihat profil lengkap, kapasitas, akses bus, dan paket yang cocok.</p>
+        </div>
+        <a class="link-terra" href="/galeri">Lihat Galeri Lokasi <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="row g-4">
+        {LOKASI_LIST.map((loc) => (
+          <div class="col-md-6 col-lg-3">
+            <a href={`/lokasi/${loc.slug}`} class="text-decoration-none d-block h-100">
+              <article class="soft-card media-card media-card-link">
+                <img src={loc.img} alt={loc.title} width="600" height="420" loading="lazy" />
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <span class="meta mb-1">{loc.tag}</span>
+                  <h3 class="h5 mb-2">{loc.title}</h3>
+                  <p class="small text-muted mb-3">{loc.lead}</p>
+                  <span class="link-terra mt-auto small">Detail lokasi mitra <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TIM FASILITATOR -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="soft-card p-4 p-lg-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <span class="eyebrow mb-2">Tim Kami</span>
+            <h2 class="h2 mb-3">Dipandu Fasilitator Bersertifikat BNSP</h2>
+            <p class="lead-muted mb-4">
+              Di balik setiap event yang rapi ada tim lapangan yang terlatih. Fasilitator kami tersertifikasi BNSP di bidang kepemanduan outbound, dibekali pelatihan pertolongan pertama, dan terbiasa menangani rombongan 20 hingga 500 peserta.
+            </p>
+            <a class="btn-terra" href="/paket">Lihat Paket yang Dipandu Tim Kami <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="p-3 rounded-3 d-flex gap-3 align-items-start" style="background:var(--cream);">
+                  <span class="step-num mb-0">1</span>
+                  <div>
+                    <h3 class="h6 mb-1">Lead Facilitator &amp; Master Games</h3>
+                    <p class="small text-muted mb-0">Merancang alur permainan sesuai tujuan kegiatan dan memandu energi rombongan dari ice breaking hingga final project.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-3 d-flex gap-3 align-items-start" style="background:var(--cream);">
+                  <span class="step-num mb-0" style="background:var(--terra);">2</span>
+                  <div>
+                    <h3 class="h6 mb-1">Safety Officer &amp; Tim Teknis</h3>
+                    <p class="small text-muted mb-0">Memeriksa seluruh peralatan high rope, flying fox, dan rafting sebelum digunakan, serta mengawasi titik-titik risiko selama acara.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-3 d-flex gap-3 align-items-start" style="background:var(--cream);">
+                  <span class="step-num mb-0">3</span>
+                  <div>
+                    <h3 class="h6 mb-1">Tim Medis &amp; Logistik</h3>
+                    <p class="small text-muted mb-0">Siaga dengan P3K standar, mengoordinasikan konsumsi, transportasi lokal, dan kebutuhan lapangan rombongan Anda.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JELAJAHI HALAMAN LAIN -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Jelajahi Halaman Lain</span>
+        <h2 class="h2 mb-0">Lihat Program, Dokumentasi &amp; Panduan Kami</h2>
+      </div>
+      <div class="row g-4 related-grid">
+        <div class="col-md-4">
+          <a href="/paket" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-pine"><i class="bi bi-grid-fill" aria-hidden="true"></i></div>
+              <h3>Paket Outbound</h3>
+              <p>4 paket untuk perusahaan, sekolah, dan keluarga — lengkap dengan harga per pax dan cara booking.</p>
+              <span class="rc-link">Lihat Paket <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="/galeri" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-terra"><i class="bi bi-images" aria-hidden="true"></i></div>
+              <h3>Galeri Kegiatan</h3>
+              <p>Dokumentasi foto event-event kami di Coban Rais, Selecta, Songgoriti, dan Coban Talun.</p>
+              <span class="rc-link">Lihat Galeri <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="/blog" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-pine"><i class="bi bi-journal-text" aria-hidden="true"></i></div>
+              <h3>Blog &amp; Tips</h3>
+              <p>Tips memilih lokasi, persiapan LDKS, dan panduan merencanakan gathering yang berkesan.</p>
+              <span class="rc-link">Baca Blog <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Kenal Lebih Dekat, Lalu Rencanakan Kegiatan Anda"
+    description="Ceritakan jumlah peserta, perkiraan tanggal, dan tujuan kegiatan Anda. Tim kami akan mengirimkan rekomendasi lokasi serta estimasi biaya dalam hitungan menit."
+    waText="Halo Cakrawala Batu, saya ingin konsultasi setelah membaca profil di halaman Tentang Kami."
+    waLabel="Minta Penawaran via WhatsApp"
+  />
+
+  <script slot="scripts" is:inline>
+    (function () {
+      var els = document.querySelectorAll('[data-count]');
+      var done = false;
+      function run() {
+        if (done) return;
+        done = true;
+        els.forEach(function (el) {
+          var target = +el.getAttribute('data-count');
+          var t0 = null;
+          function step(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min((ts - t0) / 1000, 1);
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+      if ('IntersectionObserver' in window && els.length) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            run();
+            io.disconnect();
+          }
+        }, { threshold: 0.3 });
+        io.observe(els[0]);
+      } else {
+        run();
+      }
+    })();
+  </script>
+</BaseLayout>

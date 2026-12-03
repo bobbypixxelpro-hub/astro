@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { BLOG_ARTICLES } from '../data/blog';
+
+const categories = ['Semua', ...Array.from(new Set(BLOG_ARTICLES.map((a) => a.cat)))];
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog & Panduan Outbound Cakrawala Batu',
+  url: 'https://cakrawalabatu.id/blog',
+  blogPost: BLOG_ARTICLES.map((a) => ({
+    '@type': 'BlogPosting',
+    headline: a.title,
+    url: `https://cakrawalabatu.id/blog/${a.slug}`,
+    image: `https://cakrawalabatu.id${a.img}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Blog &amp; Panduan — Cakrawala Batu | Tips Outbound, LDKS &amp; Wisata Kota Batu"
+  description="Kumpulan artikel panduan lengkap outbound di Kota Batu: memilih lokasi, manfaat team building, checklist peserta, rafting Sungai Brantas, high rope, hingga tips LDKS 1 hari."
+  activeNav="blog"
+  canonicalPath="/blog"
+  ogImage="/images/corporate-synergy.jpg"
+  schema={blogSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">Blog &amp; Panduan</span>
+      </nav>
+
+      <div class="hero">
+        <img
+          class="hero-img"
+          src="/images/corporate-synergy.jpg"
+          alt="Peserta outbound mengikuti sesi team building di Kota Batu"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-inner">
+          <div class="row g-4 align-items-end">
+            <div class="col-lg-9">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="pill pill-green"><i class="bi bi-journal-richtext" aria-hidden="true"></i> {BLOG_ARTICLES.length} Artikel Panduan</span>
+                <span class="pill pill-dark">Tips Lokasi • Team Building • LDKS</span>
+              </div>
+              <h1 class="mb-3">Blog &amp; Panduan Outbound Kota Batu</h1>
+              <p class="lead mb-0">
+                Referensi praktis untuk panitia perusahaan, guru pembina LDKS, maupun koordinator keluarga sebelum menggelar acara di Kota Wisata Batu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR ARTIKEL -->
+  <section class="section-pad pb-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <span class="eyebrow mb-2">Semua Artikel</span>
+          <h2 class="h1 mb-1">Baca Panduan Lengkap dari Tim Fasilitator</h2>
+          <p class="lead-muted mb-0">Klik artikel mana saja untuk membaca panduan lengkap beserta rekomendasi lokasi dan paket terkait.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter artikel berdasarkan kategori">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['filter-btn', { active: idx === 0 }]}
+              data-cat={cat === 'Semua' ? 'all' : cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p id="blogNote" class="small text-muted mb-4" aria-live="polite">
+        Menampilkan {BLOG_ARTICLES.length} artikel panduan.
+      </p>
+
+      <div class="row g-4">
+        {BLOG_ARTICLES.map((article) => (
+          <div class="col-md-6 col-lg-4 blog-col" data-cat={article.cat}>
+            <article class="soft-card media-card blog-card media-card-link h-100">
+              <a href={`/blog/${article.slug}`} class="d-block">
+                <img src={article.img} alt={article.title} width="800" height="500" loading="lazy" />
+              </a>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                  <span class:list={['badge-seg', article.badgeTone === 'terra' ? 'badge-terra' : 'badge-pine']}>
+                    {article.cat}
+                  </span>
+                  <span class="blog-date">{article.date}</span>
+                </div>
+                <h3 class="h5 mb-2">
+                  <a href={`/blog/${article.slug}`} class="text-decoration-none" style="color:var(--pine-dark);">
+                    {article.title}
+                  </a>
+                </h3>
+                <p class="small text-muted mb-3">{article.subtitle}</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                  <span class="small text-muted"><i class="bi bi-clock me-1" aria-hidden="true"></i>{article.readTime}</span>
+                  <a class="link-terra" href={`/blog/${article.slug}`}>
+                    <span>Baca Artikel</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- JELAJAHI HALAMAN LAIN -->
+  <section class="section-pad pt-3">
+    <div class="container">
+      <div class="mb-4">
+        <span class="eyebrow mb-2">Jelajahi Halaman Lain</span>
+        <h2 class="h2 mb-0">Siap Lanjut ke Perencanaan Acara?</h2>
+      </div>
+      <div class="row g-4 related-grid">
+        <div class="col-md-4">
+          <a href="/paket" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-pine"><i class="bi bi-grid-fill" aria-hidden="true"></i></div>
+              <h3>Paket Outbound</h3>
+              <p>Lihat daftar lengkap 4 paket populer beserta harga per pax, fasilitas, dan rundown.</p>
+              <span class="rc-link">Lihat Paket <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="/about" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-terra"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></div>
+              <h3>Profil &amp; Lokasi Mitra</h3>
+              <p>Bandingkan Coban Rais, Taman Selecta, Songgoriti, dan Coban Talun.</p>
+              <span class="rc-link">Lihat Lokasi <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="/galeri" class="d-block h-100">
+            <div class="soft-card related-card">
+              <div class="rc-icon icon-pine"><i class="bi bi-images" aria-hidden="true"></i></div>
+              <h3>Galeri Kegiatan</h3>
+              <p>Dokumentasi 12 momen kegiatan tim, sekolah, rafting, dan gathering di Batu.</p>
+              <span class="rc-link">Lihat Galeri <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Butuh Rekomendasi Khusus untuk Rombongan Anda?"
+    description="Sampaikan jumlah peserta, karakter rombongan, dan tanggal kegiatan. Tim Cakrawala Batu akan menyusun usulan lokasi dan rundown resmi dalam 1×24 jam."
+    waText="Halo Cakrawala Batu, saya ingin konsultasi perencanaan acara outbound."
+    waLabel="Konsultasi via WhatsApp"
+  />
+
+  <script slot="scripts" is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.filter-btn[data-cat]');
+      var cols = document.querySelectorAll('.blog-col');
+      var note = document.getElementById('blogNote');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-cat');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          var visible = 0;
+          cols.forEach(function (col) {
+            var match = cat === 'all' || col.getAttribute('data-cat') === cat;
+            col.classList.toggle('is-hidden', !match);
+            if (match) visible++;
+          });
+          if (note) note.textContent = 'Menampilkan ' + visible + ' artikel panduan.';
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

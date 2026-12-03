@@ -1,0 +1,106 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FloatingButtons from '../components/FloatingButtons.astro';
+import '../styles/main.css';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'home' | 'about' | 'paket' | 'galeri' | 'blog';
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  useDetailCss?: boolean;
+  waText?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  activeNav = 'home',
+  canonicalPath = '/',
+  ogImage = '/images/hero-outbound.jpg',
+  ogType = 'website',
+  useDetailCss = false,
+  waText,
+  schema,
+} = Astro.props;
+
+const siteUrl = 'https://cakrawalabatu.id';
+const canonicalUrl = `${siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const schemaList = Array.isArray(schema) ? schema : schema ? [schema] : [];
+---
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1e4d2b" />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Cakrawala Batu" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={fullOgImage} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={fullOgImage} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  {schemaList.map((item) => (
+    <script type="application/ld+json" set:html={JSON.stringify(item)} />
+  ))}
+  <slot name="head" />
+</head>
+<body class={useDetailCss ? 'detail-page' : undefined}>
+  <div id="top"></div>
+  <Navbar active={activeNav} />
+
+  <main>
+    <slot />
+  </main>
+
+  <Footer />
+  <FloatingButtons waText={waText} />
+
+  <script is:inline src="/vendor/bootstrap.bundle.min.js"></script>
+  <script is:inline>
+    (function () {
+      var navCollapse = document.getElementById('navUtama');
+      if (navCollapse) {
+        navCollapse.querySelectorAll('.nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (navCollapse.classList.contains('show') && window.bootstrap) {
+              bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+            }
+          });
+        });
+      }
+      var btnTop = document.getElementById('btnTop');
+      if (btnTop) {
+        btnTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+  <slot name="scripts" />
+</body>
+</html>

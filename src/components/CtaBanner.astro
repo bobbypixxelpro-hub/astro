@@ -1,0 +1,46 @@
+---
+interface Props {
+  heading: string;
+  description: string;
+  waText?: string;
+  waLabel?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+import { buildWaUrl } from '../data/site';
+
+const {
+  heading,
+  description,
+  waText = 'Halo Cakrawala Batu, saya ingin tanya jadwal dan proposal outbound.',
+  waLabel = 'Chat WhatsApp Sekarang',
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+
+<section class="pb-5">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="h1 mb-2">{heading}</h2>
+          <p class="mb-0">{description}</p>
+        </div>
+        <div class="col-lg-4 text-lg-end d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a class="btn-terra" href={buildWaUrl(waText)} target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <span>{waLabel}</span>
+          </a>
+          {secondaryLabel && secondaryHref && (
+            <a class="btn-ghost-light" href={secondaryHref}>
+              <i class="bi bi-grid" aria-hidden="true"></i>
+              <span>{secondaryLabel}</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

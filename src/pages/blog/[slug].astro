@@ -1,0 +1,200 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { BLOG_ARTICLES } from '../../data/blog';
+import { PAKET_LIST } from '../../data/paket';
+import { buildWaUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return BLOG_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const others = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: article.title,
+  description: article.subtitle,
+  image: `https://cakrawalabatu.id${article.img}`,
+  author: {
+    '@type': 'Organization',
+    name: 'Tim Fasilitator Cakrawala Batu',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Cakrawala Batu',
+  },
+  mainEntityOfPage: `https://cakrawalabatu.id/blog/${article.slug}`,
+};
+---
+
+<DetailLayout
+  title={`${article.title} — Blog | Cakrawala Batu`}
+  description={article.subtitle}
+  activeNav="blog"
+  canonicalPath={`/blog/${article.slug}`}
+  ogImage={article.img}
+  ogType="article"
+  waText={article.waText}
+  schema={articleSchema}
+>
+  <section class="hero-wrap">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-cb mb-3">
+        <a href="/">Beranda</a>
+        <span class="mx-2 text-muted">/</span>
+        <a href="/blog">Blog</a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">{article.cat}</span>
+      </nav>
+
+      <!-- Detail Hero -->
+      <div class="detail-hero">
+        <img
+          class="detail-hero-img"
+          src={article.img}
+          alt={article.title}
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="detail-hero-inner">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="pill pill-green">{article.cat}</span>
+            <span class="pill pill-dark"><i class="bi bi-calendar3" aria-hidden="true"></i> {article.date}</span>
+            <span class="context-emblem"><i class="bi bi-clock" aria-hidden="true"></i> {article.readTime}</span>
+          </div>
+          <h1 class="mb-3">{article.title}</h1>
+          <p class="lead mb-0">{article.subtitle}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIKEL & SIDEBAR -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+          <article class="soft-card p-4 p-lg-5">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom small text-muted">
+              <span><i class="bi bi-person-badge me-1" aria-hidden="true"></i> Ditulis oleh <strong>Tim Fasilitator Cakrawala Batu</strong></span>
+              <span>Kota Wisata Batu, Jawa Timur</span>
+            </div>
+
+            <div class="article-body" set:html={article.body} />
+
+            <!-- CTA Kontekstual dalam Artikel -->
+            <div class="p-4 rounded-4 mt-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="background:var(--pine-soft); border:1px solid var(--cream-dark);">
+              <div>
+                <h2 class="h5 mb-1">Tertarik Menerapkan Panduan Ini untuk Acara Anda?</h2>
+                <p class="small text-muted mb-0">Lihat rekomendasi halaman terkait atau konsultasi jadwal dengan fasilitator kami.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                <a class="btn-outline-pine py-2 px-3 small" href={article.ctaHref}>
+                  <span>{article.ctaLabel}</span>
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="btn-terra py-2 px-3 small" href={buildWaUrl(article.waText)} target="_blank" rel="noopener">
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  <span>Tanya Tim Kami</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sidebar artikel & paket populer -->
+        <div class="col-lg-4 d-flex flex-column gap-4">
+          <div class="soft-card p-4">
+            <h2 class="h6 mb-3">Semua Artikel Panduan ({BLOG_ARTICLES.length})</h2>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              {BLOG_ARTICLES.map((item) => (
+                <li>
+                  <a
+                    href={`/blog/${item.slug}`}
+                    class:list={[
+                      'd-block p-2 rounded-3 text-decoration-none small',
+                      item.slug === article.slug ? 'fw-bold text-white' : 'text-dark',
+                    ]}
+                    style={item.slug === article.slug ? 'background:var(--pine);' : 'background:var(--cream);'}
+                  >
+                    <span class="d-block">{item.title}</span>
+                    <span class:list={['d-block mt-1', item.slug === article.slug ? 'opacity-75' : 'text-muted']} style="font-size:.75rem;">
+                      {item.cat} • {item.readTime}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="soft-card p-4">
+            <h2 class="h6 mb-3">Paket Outbound Populer</h2>
+            <ul class="list-unstyled mb-3 d-flex flex-column gap-2">
+              {PAKET_LIST.map((p) => (
+                <li>
+                  <a href={`/paket/${p.id}`} class="d-flex justify-content-between align-items-center p-2 rounded-3 text-decoration-none small" style="background:var(--cream); color:var(--pine-dark);">
+                    <span class="fw-bold">{p.title}</span>
+                    <span style="color:var(--terra-dark); font-weight:700;">{p.price}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="btn-wa w-100 justify-content-center" href={buildWaUrl(article.waText)} target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              <span>Konsultasi Gratis</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIKEL LAINNYA -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="eyebrow mb-2">Baca Juga</span>
+          <h2 class="h3 mb-0">Artikel Panduan Lainnya</h2>
+        </div>
+        <a class="link-terra" href="/blog">Semua {BLOG_ARTICLES.length} artikel <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="row g-4">
+        {others.map((other) => (
+          <div class="col-md-4">
+            <a href={`/blog/${other.slug}`} class="text-decoration-none d-block h-100">
+              <article class="soft-card media-card">
+                <img src={other.img} alt={other.title} width="600" height="400" loading="lazy" />
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class:list={['badge-seg', other.badgeTone === 'terra' ? 'badge-terra' : 'badge-pine']}>
+                      {other.cat}
+                    </span>
+                    <span class="small text-muted">{other.readTime}</span>
+                  </div>
+                  <h3 class="h5 mb-2">{other.title}</h3>
+                  <p class="small text-muted mb-3">{other.subtitle}</p>
+                  <span class="link-terra mt-auto small">Baca artikel <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Siap Menyusun Rundown Acara Outbound di Kota Batu?"
+    description="Ceritakan jumlah peserta dan target rombongan Anda. Kami kirimkan estimasi biaya dan pilihan lokasi terbaik."
+    waText={article.waText}
+    waLabel="Chat Tim Cakrawala Batu"
+  />
+</DetailLayout>
